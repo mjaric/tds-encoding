@@ -14,19 +14,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        otp:
-          - 23.3.4
-          - 24.1.1
-        elixir:
-          - 1.11.4
-          - 1.12.3
         include:
-          - otp: 24.1.1
-            elixir: 1.12.3
+          - otp: 26.2
+            elixir: 1.16.3
+          - otp: 26.2
+            elixir: 1.17.3
+          - otp: 27.2
+            elixir: 1.17.3
             lint: lint
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Set up Elixir
         uses: erlef/setup-beam@v1
         with:
@@ -34,7 +32,7 @@ jobs:
           otp-version: ${{ matrix.otp }}
 
       - name: Restore dependencies cache
-        uses: actions/cache@v2
+        uses: actions/cache@v5
         with:
           path: deps
           key: ${{ runner.os }}-mix-${{ matrix.elixir}}-${{ matrix.otp }}-${{ hashFiles('**/mix.lock') }}

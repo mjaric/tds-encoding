@@ -1,31 +1,31 @@
 defmodule Tds.Encoding.MixProject do
   use Mix.Project
 
+  @version "1.2.0"
+  @source_url "https://github.com/mjaric/tds-encoding"
+
   def project do
     [
       app: :tds_encoding,
-      compilers: Mix.compilers(),
-      version: "1.1.1",
-      elixir: "~> 1.9",
+      version: @version,
+      elixir: "~> 1.12",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
-      description:
-        "String encoding/decoding NIF using rust [encoding](https://crates.io/crates/encoding) library",
-      package: package()
+      description: "String encoding/decoding NIF using Rust's encoding crate",
+      package: package(),
+      docs: docs()
     ]
   end
 
-  # Run "mix help compile.app" to learn about applications.
   def application do
     [
-      extra_applications: [:logger, :rustler]
+      extra_applications: [:logger]
     ]
   end
 
-  # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:rustler, "~> 0.23.0"},
+      {:rustler, "~> 0.37.0", runtime: false},
       {:ex_doc, ">= 0.0.0", only: :dev, runtime: false}
     ]
   end
@@ -35,8 +35,16 @@ defmodule Tds.Encoding.MixProject do
       name: "tds_encoding",
       maintainers: ["Milan Jarić"],
       licenses: ["MIT"],
-      links: %{"GitHub" => "https://github.com/mjaric/tds-encoding"},
+      links: %{"GitHub" => @source_url},
       files: ~w(.formatter.exs mix.exs README.md lib native)
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      source_url: @source_url,
+      extras: ["README.md"]
     ]
   end
 end
